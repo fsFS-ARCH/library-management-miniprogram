@@ -1,0 +1,10 @@
+<view class="container">
+  <view class="tip"><text>捐赠图书将进入漂流池，供其他同学免费领取</text></view>
+  <view class="form">
+    <view class="form-item"><text class="label">书名 *</text><input class="input" placeholder="请输入书名" value="{{title}}" bindinput="onTitleInput" /></view>
+    <view class="form-item"><text class="label">作者 *</text><input class="input" placeholder="请输入作者" value="{{author}}" bindinput="onAuthorInput" /></view>
+    <view class="form-item"><text class="label">ISBN *</text><input class="input" placeholder="请输入ISBN" value="{{isbn}}" bindinput="onIsbnInput" /></view>
+    <view class="form-item"><text class="label">留言</text><textarea class="textarea" placeholder="给下一位读者留句话吧" value="{{message}}" bindinput="onMessageInput" /></view>
+  </view>
+  <button class="submit-btn" bindtap="handleSubmit">提交捐赠</button>
+</view>

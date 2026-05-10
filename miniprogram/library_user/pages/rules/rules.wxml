@@ -1,0 +1,6 @@
+<view class="container">
+  <view class="rule-card" wx:for="{{rules}}" wx:key="title">
+    <view class="rule-header"><text class="rule-title">{{item.title}}</text></view>
+    <text class="rule-content">{{item.content}}</text>
+  </view>
+</view>

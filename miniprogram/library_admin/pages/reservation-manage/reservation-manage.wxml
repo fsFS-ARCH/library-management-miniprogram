@@ -1,0 +1,16 @@
+<view class="container">
+  <view class="list">
+    <view class="item" wx:for="{{reservations}}" wx:key="id">
+      <view class="item-header"><text class="user">{{item.user_name}}</text><text class="time">{{item.reserve_time}}</text></view>
+      <text class="book-title">{{item.book_title}}</text>
+      <view class="item-footer">
+        <text class="expire">保留至: {{item.expire_time}}</text>
+        <view class="btns">
+          <button class="approve-btn" catchtap="handleApprove" data-id="{{item.id}}">确认取书</button>
+          <button class="cancel-btn" catchtap="handleCancel" data-id="{{item.id}}">取消</button>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{reservations.length === 0}}"><text>暂无待处理预约</text></view>
+  </view>
+</view>

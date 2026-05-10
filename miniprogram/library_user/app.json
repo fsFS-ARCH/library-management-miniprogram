@@ -1,0 +1,62 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/register/register",
+    "pages/search/search",
+    "pages/book-detail/book-detail",
+    "pages/my-borrow/my-borrow",
+    "pages/profile/profile",
+    "pages/edit-profile/edit-profile",
+    "pages/favorites/favorites",
+    "pages/notifications/notifications",
+    "pages/announcements/announcements",
+    "pages/announcement-detail/announcement-detail",
+    "pages/feedback/feedback",
+    "pages/loss-report/loss-report",
+    "pages/drift/drift",
+    "pages/drift-donate/drift-donate",
+    "pages/rules/rules"
+  ],
+  "window": {
+    "navigationBarTitleText": "学院图书馆",
+    "navigationBarBackgroundColor": "#1989fa",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f8f8f8"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1989fa",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/search/search",
+        "text": "搜索",
+        "iconPath": "assets/icons/search.png",
+        "selectedIconPath": "assets/icons/search-active.png"
+      },
+      {
+        "pagePath": "pages/my-borrow/my-borrow",
+        "text": "借阅",
+        "iconPath": "assets/icons/book.png",
+        "selectedIconPath": "assets/icons/book-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/icons/user.png",
+        "selectedIconPath": "assets/icons/user-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

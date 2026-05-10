@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{activeTab === 'pending' ? 'active' : ''}}" data-tab="pending" bindtap="onTabChange">待审批</view>
+    <view class="tab {{activeTab === 'active' ? 'active' : ''}}" data-tab="active" bindtap="onTabChange">借阅中</view>
+    <view class="tab {{activeTab === 'overdue' ? 'active' : ''}}" data-tab="overdue" bindtap="onTabChange">已逾期</view>
+  </view>
+
+  <view wx:if="{{activeTab === 'pending'}}">
+    <view class="item" wx:for="{{pendingList}}" wx:key="id">
+      <view class="item-header"><text class="user">{{item.user_name}}</text><text class="time">{{item.apply_time}}</text></view>
+      <text class="book-title">{{item.book_title}}</text>
+      <view class="item-footer">
+        <text class="duration">借期: {{item.borrow_days}}天</text>
+        <view class="btns">
+          <button class="approve-btn" catchtap="handleApprove" data-id="{{item.id}}">批准</button>
+          <button class="reject-btn" catchtap="handleReject" data-id="{{item.id}}">拒绝</button>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{pendingList.length === 0}}"><text>暂无待审批借阅</text></view>
+  </view>
+
+  <view wx:if="{{activeTab === 'active'}}">
+    <view class="item" wx:for="{{activeList}}" wx:key="id">
+      <view class="item-header"><text class="user">{{item.user_name}}</text><text class="time">借出: {{item.borrow_date}}</text></view>
+      <text class="book-title">{{item.book_title}}</text>
+      <view class="item-footer">
+        <text class="duration">应还: {{item.due_date}}</text>
+        <button class="return-btn" catchtap="handleReturn" data-id="{{item.id}}">归还</button>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{activeList.length === 0}}"><text>暂无借阅中记录</text></view>
+  </view>
+
+  <view wx:if="{{activeTab === 'overdue'}}">
+    <view class="item overdue" wx:for="{{overdueList}}" wx:key="id">
+      <view class="item-header"><text class="user">{{item.user_name}}</text><text class="time overdue-time">逾期{{item.overdue_days}}天</text></view>
+      <text class="book-title">{{item.book_title}}</text>
+      <view class="item-footer">
+        <text class="fee">罚款: ¥{{item.fee || 0}}</text>
+        <view class="btns">
+          <button class="fee-btn" catchtap="handleSetFee" data-id="{{item.id}}">设置罚款</button>
+          <button class="return-btn" catchtap="handleReturn" data-id="{{item.id}}">归还</button>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{overdueList.length === 0}}"><text>暂无逾期记录</text></view>
+  </view>
+</view>

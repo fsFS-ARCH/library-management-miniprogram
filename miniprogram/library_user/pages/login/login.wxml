@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="header">
+    <image class="logo" src="/assets/images/logo.png" mode="aspectFit"></image>
+    <text class="title">学院图书管理系统</text>
+    <text class="subtitle">便捷借阅，畅享阅读</text>
+  </view>
+
+  <view class="form">
+    <view class="form-item">
+      <image class="form-icon" src="/assets/icons/user.png" mode="aspectFit"></image>
+      <input class="form-input" placeholder="请输入用户名/学号/工号" value="{{phone}}" bindinput="onPhoneInput" />
+    </view>
+    <view class="form-item">
+      <image class="form-icon" src="/assets/icons/lock.png" mode="aspectFit"></image>
+      <input class="form-input" type="password" placeholder="请输入密码" value="{{password}}" bindinput="onPasswordInput" />
+    </view>
+    <view class="form-options">
+      <checkbox-group bindchange="onRememberChange">
+        <label class="remember-me">
+          <checkbox value="1" checked="{{rememberMe}}" />记住我
+        </label>
+      </checkbox-group>
+      <text class="forgot-password" bindtap="goToResetPassword">忘记密码?</text>
+    </view>
+    <button class="login-btn" bindtap="handleLogin">登录</button>
+    <view class="divider">
+      <view class="divider-line"></view>
+      <text class="divider-text">其他登录方式</text>
+      <view class="divider-line"></view>
+    </view>
+    <button class="wechat-btn" bindtap="handleWechatLogin">
+      <image class="wechat-icon" src="/assets/icons/wechat.png" mode="aspectFit"></image>
+      微信一键登录
+    </button>
+  </view>
+
+  <view class="footer">
+    <text class="register-hint">还没有账号?</text>
+    <text class="register-link" bindtap="goToRegister">立即注册</text>
+  </view>
+</view>

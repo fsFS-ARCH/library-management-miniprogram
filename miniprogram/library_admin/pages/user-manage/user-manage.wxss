@@ -1,0 +1,15 @@
+.container { padding: 20rpx; }
+.search-bar { display: flex; margin-bottom: 20rpx; }
+.search-input { flex: 1; height: 70rpx; background: #fff; border-radius: 10rpx; padding: 0 20rpx; font-size: 26rpx; }
+.search-btn { background: #323233; color: #fff; font-size: 26rpx; padding: 0 25rpx; height: 70rpx; line-height: 70rpx; border-radius: 10rpx; margin-left: 15rpx; }
+.item { display: flex; align-items: center; background: #fff; border-radius: 12rpx; padding: 20rpx; margin-bottom: 15rpx; }
+.avatar { width: 80rpx; height: 80rpx; border-radius: 50%; background: #eee; }
+.info { flex: 1; margin-left: 20rpx; }
+.name { font-size: 28rpx; font-weight: bold; color: #333; display: block; }
+.student-id { font-size: 24rpx; color: #666; display: block; margin-top: 5rpx; }
+.dept { font-size: 22rpx; color: #999; display: block; margin-top: 3rpx; }
+.actions { display: flex; flex-direction: column; gap: 8rpx; }
+.role-btn { background: #e6f4ea; color: #52c41a; font-size: 20rpx; padding: 0 15rpx; height: 44rpx; line-height: 44rpx; border-radius: 8rpx; }
+.status-btn { font-size: 20rpx; padding: 0 15rpx; height: 44rpx; line-height: 44rpx; border-radius: 8rpx; }
+.status-btn.active { background: #e6f4ea; color: #52c41a; }
+.status-btn.disabled { background: #fff1f0; color: #ff6b6b; }

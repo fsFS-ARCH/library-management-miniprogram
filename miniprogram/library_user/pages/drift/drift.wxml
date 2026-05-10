@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{activeTab === 'drift' ? 'active' : ''}}" data-tab="drift" bindtap="onTabChange">漂流图书</view>
+    <view class="tab {{activeTab === 'my' ? 'active' : ''}}" data-tab="my" bindtap="onTabChange">我的记录</view>
+  </view>
+
+  <view wx:if="{{activeTab === 'drift'}}">
+    <view class="header-bar"><text class="tip">以下图书可免费领取</text><button class="donate-btn" bindtap="goToDonate">我要捐赠</button></view>
+    <view class="list">
+      <view class="item" wx:for="{{driftList}}" wx:key="id">
+        <image class="cover" src="{{item.cover_url || '/assets/images/book-cover.png'}}" mode="aspectFill" />
+        <view class="info">
+          <text class="title">{{item.title}}</text>
+          <text class="author">{{item.author}}</text>
+          <text class="donor">捐赠者: {{item.donor_name}}</text>
+          <text class="message" wx:if="{{item.donor_message}}">"{{item.donor_message}}"</text>
+        </view>
+        <button class="claim-btn" catchtap="handleClaim" data-id="{{item.id}}">领取</button>
+      </view>
+      <view class="empty" wx:if="{{driftList.length === 0}}"><text>暂无漂流图书</text></view>
+    </view>
+  </view>
+
+  <view wx:if="{{activeTab === 'my'}}">
+    <view class="section"><text class="section-title">我捐赠的</text>
+      <view class="item" wx:for="{{myDonations}}" wx:key="id">
+        <image class="cover" src="{{item.cover_url || '/assets/images/book-cover.png'}}" mode="aspectFill" />
+        <view class="info"><text class="title">{{item.title}}</text><text class="status {{item.status}}">{{item.status === 'donated' ? '待领取' : '已被领取'}}</text></view>
+      </view>
+    </view>
+    <view class="section"><text class="section-title">我领取的</text>
+      <view class="item" wx:for="{{myClaims}}" wx:key="id">
+        <image class="cover" src="{{item.cover_url || '/assets/images/book-cover.png'}}" mode="aspectFill" />
+        <view class="info"><text class="title">{{item.title}}</text><text class="time">{{item.claim_time}}</text></view>
+      </view>
+    </view>
+  </view>
+</view>

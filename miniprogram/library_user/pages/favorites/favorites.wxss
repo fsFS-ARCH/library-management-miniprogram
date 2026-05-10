@@ -1,0 +1,11 @@
+.item { display: flex; background: #fff; padding: 20rpx; margin-bottom: 15rpx; }
+.cover { width: 120rpx; height: 160rpx; border-radius: 8rpx; background: #eee; }
+.info { flex: 1; margin-left: 20rpx; display: flex; flex-direction: column; }
+.title { font-size: 28rpx; font-weight: bold; color: #333; margin-bottom: 8rpx; }
+.author { font-size: 24rpx; color: #666; margin-bottom: 10rpx; }
+.available { font-size: 22rpx; padding: 5rpx 12rpx; border-radius: 6rpx; width: fit-content; }
+.available.yes { background: #e6f4ea; color: #52c41a; }
+.available.no { background: #fff1f0; color: #ff6b6b; }
+.actions { display: flex; align-items: center; margin-left: 15rpx; }
+.remove-btn { background: #fff; color: #999; font-size: 24rpx; padding: 0 20rpx; height: 56rpx; line-height: 56rpx; border: 1rpx solid #ddd; }
+.empty { text-align: center; padding: 100rpx; color: #999; font-size: 28rpx; }

@@ -1,0 +1,14 @@
+<view class="container">
+  <view class="list" wx:if="{{favorites.length > 0}}">
+    <view class="item" wx:for="{{favorites}}" wx:key="id">
+      <image class="cover" src="{{item.book.cover_url || '/assets/images/book-cover.png'}}" mode="aspectFill" bindtap="goToDetail" data-id="{{item.book.id}}" />
+      <view class="info" bindtap="goToDetail" data-id="{{item.book.id}}">
+        <text class="title">{{item.book.title}}</text>
+        <text class="author">{{item.book.author}}</text>
+        <text class="available {{item.book.available_count > 0 ? 'yes' : 'no'}}">{{item.book.available_count > 0 ? '可借' : '已借完'}}</text>
+      </view>
+      <view class="actions"><button class="remove-btn" catchtap="handleRemove" data-id="{{item.id}}">取消</button></view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{favorites.length === 0}}"><text>暂无收藏</text></view>
+</view>

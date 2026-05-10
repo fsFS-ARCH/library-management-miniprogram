@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="search-header">
+    <view class="search-bar">
+      <input class="search-input" placeholder="搜索书名、作者、ISBN" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="doSearch" />
+      <text class="search-btn" bindtap="doSearch">搜索</text>
+    </view>
+    <view class="search-type">
+      <radio-group bindchange="onSearchTypeChange">
+        <label class="type-item"><radio value="title" checked="{{searchType === 'title'}}" />书名</label>
+        <label class="type-item"><radio value="author" checked="{{searchType === 'author'}}" />作者</label>
+        <label class="type-item"><radio value="isbn" checked="{{searchType === 'isbn'}}" />ISBN</label>
+      </radio-group>
+    </view>
+  </view>
+
+  <view class="content">
+    <view class="history-section" wx:if="{{history.length > 0 && !keyword}}">
+      <view class="section-header">
+        <text class="title">搜索历史</text>
+        <text class="clear" bindtap="clearHistory">清除</text>
+      </view>
+      <view class="history-tags">
+        <text class="tag" wx:for="{{history}}" wx:key="index" data-keyword="{{item}}" bindtap="useHistory">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="categories-section" wx:if="{{categories.length > 0 && !keyword && !books.length}}">
+      <view class="section-header">
+        <text class="title">分类浏览</text>
+      </view>
+      <view class="categories">
+        <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="goToCategory">
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="result-list" wx:if="{{books.length > 0}}">
+      <view class="book-item" wx:for="{{books}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <image class="book-cover" src="{{item.cover_url || '/assets/images/book-cover.png'}}" mode="aspectFill" />
+        <view class="book-info">
+          <text class="book-title">{{item.title}}</text>
+          <text class="book-author">{{item.author}}</text>
+          <text class="book-publisher">{{item.publisher}}</text>
+          <view class="book-status">
+            <text class="status-text {{item.available_count > 0 ? 'available' : 'unavailable'}}">
+              {{item.available_count > 0 ? '可借' : '已借完'}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-tips" wx:if="{{!isLoading && books.length === 0 && keyword}}">
+      <text>未找到相关图书</text>
+    </view>
+  </view>
+</view>

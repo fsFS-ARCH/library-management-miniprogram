@@ -1,0 +1,8 @@
+<view class="container">
+  <view class="header"><text class="title">管理员登录</text><text class="subtitle">学院图书管理系统后台</text></view>
+  <view class="form">
+    <view class="form-item"><input class="input" placeholder="请输入管理员账号" value="{{username}}" bindinput="onUsernameInput" /></view>
+    <view class="form-item"><input class="input" type="password" placeholder="请输入密码" value="{{password}}" bindinput="onPasswordInput" /></view>
+    <button class="login-btn" bindtap="handleLogin">登录</button>
+  </view>
+</view>

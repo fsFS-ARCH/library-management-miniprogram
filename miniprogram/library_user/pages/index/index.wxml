@@ -1,0 +1,78 @@
+<view class="container">
+  <view class="header">
+    <view class="welcome">欢迎使用学院图书馆</view>
+    <view class="user-info" wx:if="{{userInfo}}">
+      <image class="avatar" src="{{userInfo.avatar || '/assets/icons/user.png'}}" mode="aspectFill"></image>
+      <text class="nickname">{{userInfo.real_name}}</text>
+    </view>
+  </view>
+
+  <view class="search-bar" bindtap="goToSearch">
+    <image class="search-icon" src="/assets/icons/search.png" mode="aspectFit"></image>
+    <text class="placeholder">搜索书名、作者、ISBN...</text>
+  </view>
+
+  <view class="content">
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">分类导航</text>
+      </view>
+      <view class="categories">
+        <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="goToCategory" data-id="{{item.id}}" data-name="{{item.name}}">
+          <image class="category-icon" src="{{item.icon || '/assets/icons/category.png'}}" mode="aspectFit"></image>
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">热门图书</text>
+        <text class="section-more">更多 >></text>
+      </view>
+      <scroll-view class="book-scroll" scroll-x="true">
+        <view class="book-item" wx:for="{{hotBooks}}" wx:key="id" bindtap="goToBookDetail" data-id="{{item.id}}">
+          <image class="book-cover" src="{{item.cover_url || '/assets/images/book-cover.png'}}" mode="aspectFill"></image>
+          <text class="book-title">{{item.title}}</text>
+          <text class="book-author">{{item.author}}</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">新书上架</text>
+        <text class="section-more">更多 >></text>
+      </view>
+      <scroll-view class="book-scroll" scroll-x="true">
+        <view class="book-item" wx:for="{{newBooks}}" wx:key="id" bindtap="goToBookDetail" data-id="{{item.id}}">
+          <image class="book-cover" src="{{item.cover_url || '/assets/images/book-cover.png'}}" mode="aspectFill"></image>
+          <text class="book-title">{{item.title}}</text>
+          <text class="book-author">{{item.author}}</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">图书馆公告</text>
+        <text class="section-more" bindtap="goToAnnouncements">更多 >></text>
+      </view>
+      <view class="announcements">
+        <view class="announcement-item" wx:for="{{announcements}}" wx:key="id" bindtap="goToAnnouncement" data-id="{{item.id}}">
+          <view class="announcement-tag" wx:if="{{item.is_top}}">置顶</view>
+          <text class="announcement-title">{{item.title}}</text>
+          <text class="announcement-date">{{item.publish_date}}</text>
+        </view>
+        <view class="empty-tips" wx:if="{{announcements.length === 0}}">暂无公告</view>
+      </view>
+    </view>
+
+    <view class="quick-actions">
+      <view class="action-item" bindtap="goToRules">
+        <image src="/assets/icons/rules.png" mode="aspectFit"></image>
+        <text>借阅规则</text>
+      </view>
+    </view>
+  </view>
+</view>

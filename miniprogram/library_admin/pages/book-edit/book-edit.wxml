@@ -1,0 +1,13 @@
+<view class="container">
+  <view class="form">
+    <view class="form-item"><text class="label">书名 *</text><input class="input" placeholder="请输入书名" value="{{title}}" bindinput="onTitleInput" /></view>
+    <view class="form-item"><text class="label">作者 *</text><input class="input" placeholder="请输入作者" value="{{author}}" bindinput="onAuthorInput" /></view>
+    <view class="form-item"><text class="label">ISBN *</text><input class="input" placeholder="请输入ISBN" value="{{isbn}}" bindinput="onIsbnInput" /></view>
+    <view class="form-item"><text class="label">出版社</text><input class="input" placeholder="请输入出版社" value="{{publisher}}" bindinput="onPublisherInput" /></view>
+    <view class="form-item"><text class="label">出版年份</text><input class="input" type="number" placeholder="请输入出版年份" value="{{publishYear}}" bindinput="onYearInput" /></view>
+    <view class="form-item"><text class="label">分类</text><input class="input" placeholder="请输入分类" value="{{category}}" bindinput="onCategoryInput" /></view>
+    <view class="form-item"><text class="label">数量</text><input class="input" type="number" placeholder="请输入数量" value="{{total}}" bindinput="onTotalInput" /></view>
+    <view class="form-item"><text class="label">简介</text><textarea class="textarea" placeholder="请输入图书简介" value="{{description}}" bindinput="onDescInput" /></view>
+  </view>
+  <button class="submit-btn" bindtap="handleSubmit">保存修改</button>
+</view>

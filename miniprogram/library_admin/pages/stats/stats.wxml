@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="section"><text class="section-title">数据概览</text>
+    <view class="overview-grid">
+      <view class="ov-item"><text class="ov-value">{{overview.total_users || 0}}</text><text class="ov-label">用户总数</text></view>
+      <view class="ov-item"><text class="ov-value">{{overview.total_books || 0}}</text><text class="ov-label">图书总数</text></view>
+      <view class="ov-item"><text class="ov-value">{{overview.total_borrow || 0}}</text><text class="ov-label">累计借阅</text></view>
+      <view class="ov-item"><text class="ov-value">{{overview.overdue_count || 0}}</text><text class="ov-label">当前逾期</text></view>
+    </view>
+  </view>
+
+  <view class="section"><text class="section-title">热门图书 TOP10</text>
+    <view class="rank-item" wx:for="{{bookRanking}}" wx:key="title" wx:for-index="idx">
+      <text class="rank-num {{idx < 3 ? 'top' : ''}}">{{idx + 1}}</text>
+      <text class="rank-title">{{item.title}}</text>
+      <text class="rank-count">{{item.borrow_count}}次</text>
+    </view>
+  </view>
+
+  <view class="section"><text class="section-title">借阅排行</text>
+    <view class="rank-item" wx:for="{{borrowRanking}}" wx:key="user_name" wx:for-index="idx">
+      <text class="rank-num {{idx < 3 ? 'top' : ''}}">{{idx + 1}}</text>
+      <text class="rank-title">{{item.user_name}}</text>
+      <text class="rank-count">{{item.borrow_count}}本</text>
+    </view>
+  </view>
+
+  <view class="section"><text class="section-title">分类统计</text>
+    <view class="rank-item" wx:for="{{category}}" wx:key="name">
+      <text class="rank-title">{{item.name}}</text>
+      <text class="rank-count">{{item.count}}本</text>
+    </view>
+  </view>
+</view>

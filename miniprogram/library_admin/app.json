@@ -1,0 +1,39 @@
+{
+  "pages": [
+    "pages/dashboard/dashboard",
+    "pages/login/login",
+    "pages/book-manage/book-manage",
+    "pages/book-add/book-add",
+    "pages/book-edit/book-edit",
+    "pages/category-manage/category-manage",
+    "pages/user-manage/user-manage",
+    "pages/borrow-manage/borrow-manage",
+    "pages/reservation-manage/reservation-manage",
+    "pages/overdue-manage/overdue-manage",
+    "pages/loss-manage/loss-manage",
+    "pages/drift-manage/drift-manage",
+    "pages/feedback-manage/feedback-manage",
+    "pages/announcement-manage/announcement-manage",
+    "pages/stats/stats",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarTitleText": "图书馆管理后台",
+    "navigationBarBackgroundColor": "#323233",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#323233",
+    "backgroundColor": "#fff",
+    "list": [
+      { "pagePath": "pages/dashboard/dashboard", "text": "工作台", "iconPath": "assets/icons/home.png", "selectedIconPath": "assets/icons/home-active.png" },
+      { "pagePath": "pages/book-manage/book-manage", "text": "图书", "iconPath": "assets/icons/book.png", "selectedIconPath": "assets/icons/book-active.png" },
+      { "pagePath": "pages/borrow-manage/borrow-manage", "text": "借阅", "iconPath": "assets/icons/borrow.png", "selectedIconPath": "assets/icons/borrow-active.png" },
+      { "pagePath": "pages/profile/profile", "text": "我的", "iconPath": "assets/icons/user.png", "selectedIconPath": "assets/icons/user-active.png" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

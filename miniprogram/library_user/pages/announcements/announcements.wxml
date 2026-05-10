@@ -1,0 +1,13 @@
+<view class="container">
+  <view class="list">
+    <view class="item" wx:for="{{announcements}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="tag" wx:if="{{item.is_top}}">置顶</view>
+      <view class="tag notice" wx:if="{{item.type === 'notice'}}">通知</view>
+      <view class="tag rule" wx:if="{{item.type === 'rule'}}">规则</view>
+      <view class="tag event" wx:if="{{item.type === 'event'}}">活动</view>
+      <text class="title">{{item.title}}</text>
+      <text class="date">{{item.publish_date}}</text>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{announcements.length === 0}}"><text>暂无公告</text></view>
+</view>

@@ -1,0 +1,8 @@
+<view class="container">
+  <view class="form">
+    <view class="form-item"><text class="label">反馈类型</text><radio-group bindchange="onTypeChange"><label><radio value="suggestion" checked="{{type === 'suggestion'}}" />建议</label><label><radio value="complaint" checked="{{type === 'complaint'}}" />投诉</label><label><radio value="other" checked="{{type === 'other'}}" />其他</label></radio-group></view>
+    <view class="form-item"><text class="label">反馈内容</text><textarea class="textarea" placeholder="请输入反馈内容" value="{{content}}" bindinput="onContentInput" /></view>
+  </view>
+  <button class="submit-btn" bindtap="handleSubmit">提交反馈</button>
+  <view class="my-feedback"><text class="title">我的反馈</text><view class="item" wx:for="{{myList}}" wx:key="id"><view class="item-header"><text class="status {{item.status}}">{{item.status === 'pending' ? '待回复' : item.status === 'replied' ? '已回复' : '已关闭'}}</text><text class="date">{{item.create_time}}</text></view><text class="content">{{item.content}}</text><view class="reply" wx:if="{{item.reply}}"><text class="reply-label">回复：</text><text>{{item.reply}}</text></view></view></view>
+</view>

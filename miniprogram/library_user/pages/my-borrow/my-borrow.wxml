@@ -1,0 +1,65 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{activeTab === 'borrowing' ? 'active' : ''}}" data-tab="borrowing" bindtap="onTabChange">在借</view>
+    <view class="tab {{activeTab === 'returned' ? 'active' : ''}}" data-tab="returned" bindtap="onTabChange">已还</view>
+    <view class="tab {{activeTab === 'overdue' ? 'active' : ''}}" data-tab="overdue" bindtap="onTabChange">逾期</view>
+  </view>
+
+  <view class="list">
+    <view class="record-item" wx:for="{{borrowingList}}" wx:key="id">
+      <image class="book-cover" src="{{item.book_cover || '/assets/images/book-cover.png'}}" mode="aspectFill" />
+      <view class="record-info">
+        <text class="book-title">{{item.book_title}}</text>
+        <text class="book-author">{{item.book_author}}</text>
+        <view class="due-info">
+          <text class="due-date">应还日期: {{item.due_date}}</text>
+          <text class="days-left {{item.daysLeft <= 3 ? 'warning' : ''}}">
+            {{item.daysLeft > 0 ? '剩余' + item.daysLeft + '天' : '已逾期'}}
+          </text>
+        </view>
+        <view class="record-status">
+          <text class="status-tag borrowing">借阅中</text>
+          <text class="renew-count" wx:if="{{item.renew_count > 0}}">已续借{{item.renew_count}}次</text>
+        </view>
+      </view>
+      <view class="actions">
+        <button class="action-btn renew" catchtap="handleRenew" data-id="{{item.id}}" wx:if="{{item.renew_count < 2}}">续借</button>
+        <button class="action-btn return" catchtap="handleReturn" data-id="{{item.id}}">归还</button>
+      </view>
+    </view>
+
+    <view class="record-item" wx:for="{{returnedList}}" wx:key="id">
+      <image class="book-cover" src="{{item.book_cover || '/assets/images/book-cover.png'}}" mode="aspectFill" />
+      <view class="record-info">
+        <text class="book-title">{{item.book_title}}</text>
+        <text class="book-author">{{item.book_author}}</text>
+        <view class="due-info">
+          <text class="return-date">归还日期: {{item.return_date}}</text>
+        </view>
+        <view class="record-status">
+          <text class="status-tag returned">已归还</text>
+          <text class="overdue-fee" wx:if="{{item.overdue_fee > 0}}">逾期费: ¥{{item.overdue_fee}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="record-item overdue" wx:for="{{overdueList}}" wx:key="id">
+      <image class="book-cover" src="{{item.book_cover || '/assets/images/book-cover.png'}}" mode="aspectFill" />
+      <view class="record-info">
+        <text class="book-title">{{item.book_title}}</text>
+        <text class="book-author">{{item.book_author}}</text>
+        <view class="due-info">
+          <text class="overdue-days">已逾期 {{item.overdue_days || 0}} 天</text>
+        </view>
+        <view class="record-status">
+          <text class="status-tag overdue">逾期中</text>
+          <text class="overdue-fee">罚款: ¥{{item.overdue_fee || 0}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-tips" wx:if="{{(activeTab === 'borrowing' && borrowingList.length === 0) || (activeTab === 'returned' && returnedList.length === 0) || (activeTab === 'overdue' && overdueList.length === 0)}}">
+      <text>暂无相关记录</text>
+    </view>
+  </view>
+</view>

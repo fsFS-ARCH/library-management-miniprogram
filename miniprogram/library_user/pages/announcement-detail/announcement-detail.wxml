@@ -1,0 +1,7 @@
+<view class="container" wx:if="{{announcement}}">
+  <view class="header">
+    <text class="title">{{announcement.title}}</text>
+    <text class="date">{{announcement.publish_date}}</text>
+  </view>
+  <view class="content"><text>{{announcement.content}}</text></view>
+</view>

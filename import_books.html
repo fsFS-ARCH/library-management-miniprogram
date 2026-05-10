@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>导入示例数据</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #1989fa;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        .btn:hover {
+            background-color: #1873cc;
+        }
+        .result {
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            display: none;
+        }
+        .success {
+            background-color: #f0f9eb;
+            border: 1px solid #e1f3d8;
+            color: #67c23a;
+        }
+        .error {
+            background-color: #fef0f0;
+            border: 1px solid #fde2e2;
+            color: #f56c6c;
+        }
+        .info {
+            background-color: #f4f4f5;
+            border: 1px solid #e9e9eb;
+            color: #909399;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+        .book-list {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .book-item {
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 导入示例图书数据</h1>
+        
+        <button class="btn" onclick="importData()">点击导入示例数据</button>
+        
+        <div id="result" class="result"></div>
+        
+        <div class="info">
+            <strong>将导入：</strong>
+            <div class="book-list">
+                <div class="book-item">📖 文学小说：百年孤独、红楼梦、小王子</div>
+                <div class="book-item">💻 计算机技术：Python编程、深入理解计算机系统、深度学习</div>
+                <div class="book-item">📜 历史传记：明朝那些事儿</div>
+                <div class="book-item">🔭 科学科普：时间简史</div>
+            </div>
+            <p style="margin-top: 10px; color: #666;">共 6 个分类，8 本图书</p>
+        </div>
+    </div>
+
+    <script>
+        function importData() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'info';
+            resultDiv.innerHTML = '正在导入数据，请稍候...';
+            
+            fetch('http://localhost:8000/api/books/import_sample/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.code === 200) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <strong>✅ 导入成功！</strong><br>
+                        图书分类：${data.data.categories_created} 个<br>
+                        新增图书：${data.data.books_created} 本<br>
+                        已存在图书：${data.data.books_existed} 本
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `<strong>❌ 导入失败：</strong> ${data.msg || '未知错误'}`;
+                }
+            })
+            .catch(error => {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <strong>❌ 连接失败</strong><br>
+                    请确保 Django 服务器正在运行<br>
+                    运行命令：cd E:\\book_manage_system\\backend<br>
+                    然后执行：python manage.py runserver
+                `;
+            });
+        }
+    </script>
+</body>
+</html>

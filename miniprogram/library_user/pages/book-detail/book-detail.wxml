@@ -1,0 +1,70 @@
+<view class="container" wx:if="{{book}}">
+  <view class="book-header">
+    <view class="cover-wrapper">
+      <image 
+        class="cover" 
+        src="{{book.cover_url}}" 
+        mode="aspectFit" 
+        binderror="onCoverError"
+        data-id="cover"
+        wx:if="{{book.cover_url && !coverError}}"
+      />
+      <view class="cover-placeholder" wx:else>
+        <text class="placeholder-icon">📚</text>
+        <text class="placeholder-text">{{book.title}}</text>
+      </view>
+    </view>
+    <view class="header-info">
+      <text class="title">{{book.title}}</text>
+      <text class="author">{{book.author}}</text>
+      <text class="publisher">{{book.publisher}}</text>
+      <view class="tags">
+        <text class="tag" wx:if="{{book.is_hot}}">热门</text>
+        <text class="tag new" wx:if="{{book.is_new}}">新书</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="stats">
+    <view class="stat-item">
+      <text class="stat-value">{{book.available_count}}</text>
+      <text class="stat-label">可借</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{book.total_count}}</text>
+      <text class="stat-label">馆藏</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{book.category_name}}</text>
+      <text class="stat-label">分类</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">图书信息</text>
+    <view class="info-grid">
+      <view class="info-item"><text class="label">ISBN</text><text class="value">{{book.isbn || '未知'}}</text></view>
+      <view class="info-item"><text class="label">出版日期</text><text class="value">{{book.publish_date || '未知'}}</text></view>
+      <view class="info-item"><text class="label">馆藏位置</text><text class="value">{{book.location || '未知'}}</text></view>
+      <view class="info-item"><text class="label">价格</text><text class="value">¥{{book.price}}</text></view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{book.description}}">
+    <text class="section-title">内容简介</text>
+    <text class="description">{{book.description}}</text>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="action-icons">
+      <view class="action-icon {{isFavorite ? 'active' : ''}}" bindtap="handleFavorite">
+        <image src="{{isFavorite ? '/assets/icons/favorite-active.png' : '/assets/icons/favorite.png'}}" mode="aspectFit" />
+        <text>{{isFavorite ? '已收藏' : '收藏'}}</text>
+      </view>
+    </view>
+    <view class="action-buttons">
+      <button class="btn reserve" bindtap="handleReserve" wx:if="{{book.available_count === 0}}">预约</button>
+      <button class="btn borrow" bindtap="handleBorrow" wx:if="{{book.available_count > 0}}">借阅</button>
+    </view>
+  </view>
+</view>

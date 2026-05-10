@@ -1,0 +1,21 @@
+.tabs { display: flex; background: #fff; }
+.tab { flex: 1; text-align: center; padding: 25rpx 0; font-size: 28rpx; color: #666; }
+.tab.active { color: #1989fa; font-weight: bold; border-bottom: 4rpx solid #1989fa; }
+.header-bar { display: flex; justify-content: space-between; align-items: center; padding: 20rpx 30rpx; }
+.tip { font-size: 26rpx; color: #999; }
+.donate-btn { background: #52c41a; color: #fff; font-size: 24rpx; padding: 0 25rpx; height: 56rpx; line-height: 56rpx; border-radius: 28rpx; }
+.item { display: flex; background: #fff; padding: 20rpx; margin-bottom: 15rpx; align-items: center; }
+.cover { width: 120rpx; height: 160rpx; border-radius: 8rpx; background: #eee; }
+.info { flex: 1; margin-left: 20rpx; }
+.title { font-size: 28rpx; font-weight: bold; color: #333; display: block; margin-bottom: 8rpx; }
+.author { font-size: 24rpx; color: #666; display: block; margin-bottom: 5rpx; }
+.donor { font-size: 22rpx; color: #999; display: block; }
+.message { font-size: 24rpx; color: #fa8c16; font-style: italic; display: block; margin-top: 5rpx; }
+.claim-btn { background: #1989fa; color: #fff; font-size: 24rpx; padding: 0 25rpx; height: 56rpx; line-height: 56rpx; border-radius: 28rpx; }
+.section { padding: 20rpx 0; }
+.section-title { font-size: 30rpx; font-weight: bold; color: #333; padding: 0 30rpx; margin-bottom: 15rpx; display: block; }
+.status { font-size: 22rpx; padding: 5rpx 12rpx; border-radius: 6rpx; }
+.status.donated { background: #e6f4ea; color: #52c41a; }
+.status.claimed { background: #f5f5f5; color: #999; }
+.time { font-size: 22rpx; color: #999; }
+.empty { text-align: center; padding: 100rpx; color: #999; font-size: 28rpx; }

@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{activeTab === 'pending' ? 'active' : ''}}" data-tab="pending" bindtap="onTabChange">待处理</view>
+    <view class="tab {{activeTab === 'all' ? 'active' : ''}}" data-tab="all" bindtap="onTabChange">全部</view>
+  </view>
+  <view class="list">
+    <view class="item" wx:for="{{activeTab === 'pending' ? pendingList : allList}}" wx:key="id">
+      <view class="item-header"><text class="user">{{item.user_name}}</text><text class="type {{item.type}}">{{item.type === 'loss' ? '丢失' : '损坏'}}</text></view>
+      <text class="desc">{{item.description}}</text>
+      <view class="item-footer">
+        <text class="fee" wx:if="{{item.compensation_fee > 0}}">赔偿: ¥{{item.compensation_fee}}</text>
+        <text class="status {{item.status}}">{{item.status === 'pending' ? '待处理' : item.status === 'approved' ? '已确认' : item.status === 'paid' ? '已赔偿' : '已拒绝'}}</text>
+        <view class="btns" wx:if="{{item.status === 'pending'}}">
+          <button class="approve-btn" catchtap="handleApprove" data-id="{{item.id}}">确认</button>
+          <button class="reject-btn" catchtap="handleReject" data-id="{{item.id}}">拒绝</button>
+        </view>
+        <button class="paid-btn" wx:if="{{item.status === 'approved'}}" catchtap="handlePaid" data-id="{{item.id}}">标记赔偿</button>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{(activeTab === 'pending' ? pendingList : allList).length === 0}}"><text>暂无记录</text></view>
+  </view>
+</view>

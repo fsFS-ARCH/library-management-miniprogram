@@ -1,0 +1,14 @@
+<view class="container">
+  <view class="list">
+    <view class="item" wx:for="{{feedbacks}}" wx:key="id">
+      <view class="item-header"><text class="user">{{item.user_name}}</text><text class="type {{item.type}}">{{item.type === 'suggestion' ? '建议' : item.type === 'complaint' ? '投诉' : '其他'}}</text></view>
+      <text class="content">{{item.content}}</text>
+      <view class="reply" wx:if="{{item.reply}}"><text class="reply-label">回复：</text><text>{{item.reply}}</text></view>
+      <view class="item-footer">
+        <text class="time">{{item.create_time}}</text>
+        <button class="reply-btn" wx:if="{{!item.reply}}" catchtap="handleReply" data-id="{{item.id}}">回复</button>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{feedbacks.length === 0}}"><text>暂无反馈</text></view>
+  </view>
+</view>

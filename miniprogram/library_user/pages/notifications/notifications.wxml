@@ -1,0 +1,14 @@
+<view class="container">
+  <view class="header-actions"><text class="mark-all" bindtap="handleMarkAll">全部已读</text></view>
+  <view class="list">
+    <view class="item {{item.is_read ? 'read' : ''}}" wx:for="{{notifications}}" wx:key="id" bindtap="handleRead" data-id="{{item.id}}">
+      <view class="icon-wrapper"><image class="icon" src="/assets/icons/notification{{item.is_read ? '' : '-new'}}.png" mode="aspectFit" /></view>
+      <view class="content">
+        <view class="top"><text class="title">{{item.title}}</text><text class="time">{{item.send_time}}</text></view>
+        <text class="body">{{item.content}}</text>
+      </view>
+      <view class="unread-dot" wx:if="{{!item.is_read}}"></view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{notifications.length === 0}}"><text>暂无消息</text></view>
+</view>

@@ -1,0 +1,26 @@
+.tabs { display: flex; background: #fff; padding: 0 30rpx; border-bottom: 1rpx solid #eee; }
+.tab { flex: 1; text-align: center; padding: 25rpx 0; font-size: 28rpx; color: #666; position: relative; }
+.tab.active { color: #1989fa; font-weight: bold; }
+.tab.active::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 60rpx; height: 6rpx; background: #1989fa; border-radius: 3rpx; }
+.list { padding: 20rpx 30rpx; }
+.record-item { display: flex; background: #fff; border-radius: 16rpx; padding: 20rpx; margin-bottom: 20rpx; }
+.book-cover { width: 140rpx; height: 180rpx; border-radius: 8rpx; background: #eee; }
+.record-info { flex: 1; margin-left: 20rpx; display: flex; flex-direction: column; }
+.book-title { font-size: 28rpx; font-weight: bold; color: #333; margin-bottom: 8rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.book-author { font-size: 24rpx; color: #666; margin-bottom: 10rpx; }
+.due-info { margin-bottom: 10rpx; }
+.due-date, .return-date { font-size: 24rpx; color: #999; }
+.days-left { font-size: 24rpx; color: #52c41a; margin-left: 20rpx; }
+.days-left.warning { color: #ff6b6b; }
+.overdue-days { font-size: 24rpx; color: #ff6b6b; }
+.record-status { display: flex; align-items: center; margin-top: auto; }
+.status-tag { font-size: 22rpx; padding: 5rpx 12rpx; border-radius: 6rpx; margin-right: 15rpx; }
+.status-tag.borrowing { background: #e6f4ea; color: #52c41a; }
+.status-tag.returned { background: #f5f5f5; color: #999; }
+.status-tag.overdue { background: #fff1f0; color: #ff6b6b; }
+.renew-count, .overdue-fee { font-size: 22rpx; color: #999; }
+.actions { display: flex; flex-direction: column; justify-content: center; margin-left: 15rpx; }
+.action-btn { font-size: 24rpx; padding: 0 20rpx; height: 56rpx; line-height: 56rpx; border-radius: 28rpx; margin: 5rpx 0; }
+.action-btn.renew { background: #fff; color: #1989fa; border: 2rpx solid #1989fa; }
+.action-btn.return { background: #1989fa; color: #fff; }
+.empty-tips { text-align: center; padding: 100rpx; color: #999; font-size: 28rpx; }
