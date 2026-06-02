@@ -7,7 +7,10 @@ class UserManager(BaseUserManager):
         if not username:
             raise ValueError('用户名不能为空')
         user = self.model(username=username, **extra_fields)
-        user.set_password(password)
+        if password:
+            user.set_password(password)
+        else:
+            user.set_unusable_password()
         user.save(using=self._db)
         return user
 
@@ -35,7 +38,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField(blank=True, null=True, verbose_name='邮箱')
     role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='student', verbose_name='角色')
     student_id = models.CharField(max_length=20, blank=True, null=True, verbose_name='学号/工号')
-    real_name = models.CharField(max_length=50, verbose_name='真实姓名')
+    real_name = models.CharField(max_length=50, blank=True, default='', verbose_name='真实姓名')
     department = models.CharField(max_length=100, blank=True, null=True, verbose_name='院系/部门')
     avatar = models.CharField(max_length=255, blank=True, null=True, verbose_name='头像URL')
     status = models.IntegerField(choices=STATUS_CHOICES, default=1, verbose_name='账号状态')

@@ -5,6 +5,7 @@ Page({
   data: {
     book: null,
     isFavorite: false,
+    favoriteId: null,
     userInfo: null,
     coverError: false
   },
@@ -17,6 +18,7 @@ Page({
       return;
     }
     this.setData({ userInfo: app.globalData.userInfo });
+    this.bookId = id;
     this.loadBook(id);
     this.checkFavorite(id);
   },
@@ -30,10 +32,12 @@ Page({
   },
 
   checkFavorite(bookId) {
+    if (!app.globalData.token) return;
     FavoriteAPI.getList().then(res => {
       const favorites = res.data || [];
-      const isFav = favorites.some(f => f.book && f.book.id === bookId);
-      this.setData({ isFavorite: isFav });
+      const numId = Number(bookId);
+      const fav = favorites.find(f => f.book && (f.book.id === numId || f.book.id === bookId));
+      this.setData({ isFavorite: !!fav, favoriteId: fav ? fav.id : null });
     }).catch(() => {});
   },
 
@@ -74,17 +78,17 @@ Page({
 
   async handleFavorite() {
     if (!app.checkLogin()) return;
-    const bookId = this.data.book.id;
     try {
-      if (this.data.isFavorite) {
-        const list = await FavoriteAPI.getList();
-        const fav = (list.data || []).find(f => f.book && f.book.id === bookId);
-        if (fav) await FavoriteAPI.remove(fav.id);
-        this.setData({ isFavorite: false });
+      if (this.data.isFavorite && this.data.favoriteId) {
+        await FavoriteAPI.remove(this.data.favoriteId);
+        this.setData({ isFavorite: false, favoriteId: null });
         wx.showToast({ title: '已取消收藏', icon: 'success' });
       } else {
-        await FavoriteAPI.add(bookId);
+        const res = await FavoriteAPI.add(this.data.book.id);
         this.setData({ isFavorite: true });
+        if (res.data) {
+          this.setData({ favoriteId: res.data.id });
+        }
         wx.showToast({ title: '已添加收藏', icon: 'success' });
       }
     } catch (err) {}

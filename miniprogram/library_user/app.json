@@ -16,7 +16,10 @@
     "pages/loss-report/loss-report",
     "pages/drift/drift",
     "pages/drift-donate/drift-donate",
-    "pages/rules/rules"
+    "pages/change-password/change-password",
+    "pages/rules/rules",
+    "pages/privacy/privacy",
+    "pages/agreement/agreement"
   ],
   "window": {
     "navigationBarTitleText": "学院图书馆",

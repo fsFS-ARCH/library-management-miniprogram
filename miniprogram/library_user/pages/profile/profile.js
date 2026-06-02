@@ -18,18 +18,29 @@ Page({
     this.loadCounts();
   },
 
-  loadCounts() {
-    Promise.all([
-      NotificationAPI.getUnreadCount(),
-      BorrowAPI.getRecords({ status: 'approved' }),
-      BorrowAPI.getRecords({ status: 'overdue' })
-    ]).then(([notifRes, borrowRes, overdueRes]) => {
+  async loadCounts() {
+    try {
+      const [notifRes, borrowRes] = await Promise.all([
+        NotificationAPI.getUnreadCount(),
+        BorrowAPI.getRecords({ status: 'approved', page_size: 100 })
+      ]);
+      const borrowList = borrowRes.data?.list || [];
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      let overdueCount = 0;
+      borrowList.forEach(r => {
+        if (r.due_date) {
+          const due = new Date(r.due_date);
+          due.setHours(0, 0, 0, 0);
+          if (due < now) overdueCount++;
+        }
+      });
       this.setData({
         unreadCount: notifRes.data?.count || 0,
-        borrowingCount: borrowRes.data?.list?.length || 0,
-        overdueCount: overdueRes.data?.list?.length || 0
+        borrowingCount: borrowList.length,
+        overdueCount: overdueCount
       });
-    }).catch(() => {});
+    } catch (err) {}
   },
 
   goToEditProfile() {
@@ -58,6 +69,14 @@ Page({
 
   goToDrift() {
     wx.navigateTo({ url: '/pages/drift/drift' });
+  },
+
+  goToRules() {
+    wx.navigateTo({ url: '/pages/rules/rules' });
+  },
+
+  handleChangePassword() {
+    wx.navigateTo({ url: '/pages/change-password/change-password' });
   },
 
   handleLogout() {

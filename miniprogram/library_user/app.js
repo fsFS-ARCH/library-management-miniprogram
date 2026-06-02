@@ -2,7 +2,8 @@ App({
   globalData: {
     userInfo: null,
     token: null,
-    isLogin: false
+    isLogin: false,
+    categoryFilter: null
   },
 
   onLaunch() {

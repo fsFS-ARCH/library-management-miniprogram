@@ -22,6 +22,16 @@ Page({
     this.loadHistory();
   },
 
+  onShow() {
+    const app = getApp();
+    const filter = app.globalData.categoryFilter;
+    if (filter) {
+      this.setData({ keyword: filter.categoryName || '' });
+      this.loadByCategory(filter.categoryId);
+      app.globalData.categoryFilter = null;
+    }
+  },
+
   loadCategories() {
     BookAPI.getCategories().then(res => {
       this.setData({ categories: res.data || [] });
@@ -85,6 +95,13 @@ Page({
     const keyword = e.currentTarget.dataset.keyword;
     this.setData({ keyword });
     this.doSearch();
+  },
+
+  goToCategory(e) {
+    const { id } = e.currentTarget.dataset;
+    const category = this.data.categories.find(c => c.id === id);
+    this.setData({ keyword: category ? category.name : '' });
+    this.loadByCategory(id);
   },
 
   goToDetail(e) {

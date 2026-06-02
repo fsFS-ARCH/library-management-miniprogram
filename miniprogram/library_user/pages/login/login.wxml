@@ -5,33 +5,66 @@
     <text class="subtitle">便捷借阅，畅享阅读</text>
   </view>
 
-  <view class="form">
-    <view class="form-item">
-      <image class="form-icon" src="/assets/icons/user.png" mode="aspectFit"></image>
-      <input class="form-input" placeholder="请输入用户名/学号/工号" value="{{phone}}" bindinput="onPhoneInput" />
+  <view class="form-card">
+    <view class="tab-bar">
+      <view class="tab {{loginType === 'student_id' ? 'active' : ''}}" data-type="student_id" bindtap="onTypeChange">学号登录</view>
+      <view class="tab {{loginType === 'phone' ? 'active' : ''}}" data-type="phone" bindtap="onTypeChange">手机登录</view>
     </view>
-    <view class="form-item">
-      <image class="form-icon" src="/assets/icons/lock.png" mode="aspectFit"></image>
-      <input class="form-input" type="password" placeholder="请输入密码" value="{{password}}" bindinput="onPasswordInput" />
+
+    <view class="form-body" wx:if="{{loginType === 'student_id'}}">
+      <view class="form-item">
+        <image class="form-icon" src="/assets/icons/user.png" mode="aspectFit"></image>
+        <input class="form-input" placeholder="请输入学号/工号" value="{{username}}" bindinput="onUsernameInput" />
+      </view>
+      <view class="form-item">
+        <image class="form-icon" src="/assets/icons/lock.png" mode="aspectFit"></image>
+        <input class="form-input" type="password" placeholder="请输入密码" value="{{password}}" bindinput="onPasswordInput" />
+      </view>
+      <view class="form-options">
+        <checkbox-group bindchange="onRememberChange">
+          <label class="remember-me">
+            <checkbox value="1" checked="{{rememberMe}}" />记住我
+          </label>
+        </checkbox-group>
+        <text class="forgot-password" bindtap="goToResetPassword">忘记密码?</text>
+      </view>
+      <button class="login-btn" bindtap="handleStudentLogin">登录</button>
     </view>
-    <view class="form-options">
-      <checkbox-group bindchange="onRememberChange">
-        <label class="remember-me">
-          <checkbox value="1" checked="{{rememberMe}}" />记住我
-        </label>
-      </checkbox-group>
-      <text class="forgot-password" bindtap="goToResetPassword">忘记密码?</text>
+
+    <view class="form-body" wx:if="{{loginType === 'phone'}}">
+      <view class="form-item">
+        <image class="form-icon" src="/assets/icons/phone.png" mode="aspectFit"></image>
+        <input class="form-input" type="number" maxlength="11" placeholder="请输入手机号" value="{{phone}}" bindinput="onPhoneInput" />
+      </view>
+      <view class="form-item sms-row">
+        <image class="form-icon" src="/assets/icons/shield.png" mode="aspectFit"></image>
+        <input class="form-input sms-input" type="number" maxlength="6" placeholder="请输入验证码" value="{{smsCode}}" bindinput="onSmsCodeInput" />
+        <button class="sms-btn {{smsCountdown > 0 ? 'disabled' : ''}}" bindtap="handleSendSms" disabled="{{smsCountdown > 0}}">
+          {{smsCountdown > 0 ? smsCountdown + 's' : '获取验证码'}}
+        </button>
+      </view>
+      <button class="login-btn" bindtap="handleSmsLogin">登录</button>
     </view>
-    <button class="login-btn" bindtap="handleLogin">登录</button>
+
     <view class="divider">
       <view class="divider-line"></view>
       <text class="divider-text">其他登录方式</text>
       <view class="divider-line"></view>
     </view>
+
     <button class="wechat-btn" bindtap="handleWechatLogin">
       <image class="wechat-icon" src="/assets/icons/wechat.png" mode="aspectFit"></image>
       微信一键登录
     </button>
+  </view>
+
+  <view class="agreement-area">
+    <checkbox-group bindchange="onAgreementChange">
+      <label class="agreement-label">
+        <checkbox value="1" checked="{{agreementChecked}}" />
+        <text class="agreement-text">我已阅读并同意<text class="agreement-link" bindtap="goToPrivacy">《隐私政策》</text>和<text class="agreement-link" bindtap="goToAgreement">《用户协议》</text></text>
+      </label>
+    </checkbox-group>
   </view>
 
   <view class="footer">

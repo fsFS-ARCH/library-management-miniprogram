@@ -1,12 +1,12 @@
-const { DriftAPI, DonationAPI } = require('../../utils/api.js');
+const { DriftAPI } = require('../../utils/api.js');
 Page({
   data: { activeTab: 'drift', driftList: [], donationList: [], myDonations: [], myClaims: [] },
   onLoad() { this.loadDriftList(); this.loadMyData(); },
   onTabChange(e) { this.setData({ activeTab: e.currentTarget.dataset.tab }); },
   loadDriftList() { DriftAPI.getList({ page_size: 50 }).then(res => { this.setData({ driftList: res.data?.list || [] }); }).catch(() => {}); },
   loadMyData() {
-    Promise.all([DriftAPI.getMyDonations(), DriftAPI.getMyClaims(), DonationAPI.getMyList()]).then(([d, c, dn]) => {
-      this.setData({ myDonations: d.data || [], myClaims: c.data || [], donationList: dn.data || [] });
+    Promise.all([DriftAPI.getMyDonations(), DriftAPI.getMyClaims()]).then(([d, c]) => {
+      this.setData({ myDonations: d.data || [], myClaims: c.data || [] });
     }).catch(() => {});
   },
   async handleClaim(e) {

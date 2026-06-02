@@ -19,10 +19,12 @@ class BorrowRecordListSerializer(serializers.ModelSerializer):
     book_title = serializers.CharField(source='book.title', read_only=True)
     book_cover = serializers.CharField(source='book.cover_url', read_only=True)
     book_author = serializers.CharField(source='book.author', read_only=True)
+    book_id = serializers.IntegerField(source='book.id', read_only=True)
+    user_name = serializers.CharField(source='user.real_name', read_only=True)
 
     class Meta:
         model = BorrowRecord
-        fields = ['id', 'book_title', 'book_cover', 'book_author', 'borrow_date',
+        fields = ['id', 'book_id', 'book_title', 'book_cover', 'book_author', 'user_name', 'borrow_date',
                   'due_date', 'return_date', 'status', 'renew_count', 'overdue_fee']
 
 
@@ -36,10 +38,11 @@ class RenewSerializer(serializers.Serializer):
 
 class ReservationRecordSerializer(serializers.ModelSerializer):
     book = BookListSerializer(read_only=True)
+    user_name = serializers.CharField(source='user.real_name', read_only=True)
 
     class Meta:
         model = ReservationRecord
-        fields = ['id', 'user', 'book', 'reserve_date', 'pickup_date',
+        fields = ['id', 'user', 'user_name', 'book', 'reserve_date', 'pickup_date',
                   'expire_date', 'status', 'operator', 'create_time']
 
 

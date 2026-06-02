@@ -10,3 +10,21 @@
 .input { font-size: 28rpx; width: 100%; }
 .radio-label { margin-right: 40rpx; font-size: 28rpx; }
 .register-btn { background: #1989fa; color: #fff; height: 90rpx; line-height: 90rpx; border-radius: 45rpx; margin-top: 40rpx; }
+.agreement-area {
+  padding: 20rpx 0;
+  display: flex;
+  justify-content: center;
+}
+.agreement-label {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #999;
+}
+.agreement-text {
+  font-size: 24rpx;
+  color: #999;
+}
+.agreement-link {
+  color: #1989fa;
+}

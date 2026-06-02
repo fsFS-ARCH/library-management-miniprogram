@@ -10,11 +10,11 @@ Page({
   },
 
   onLoad() {
-    this.loadRecords();
+    this.loadAllRecords();
   },
 
   onShow() {
-    this.loadRecords();
+    this.loadAllRecords();
   },
 
   onTabChange(e) {
@@ -22,16 +22,33 @@ Page({
     this.setData({ activeTab: tab });
   },
 
-  loadRecords() {
-    BorrowAPI.getRecords({ status: this.data.activeTab, page_size: 50 }).then(res => {
+  loadAllRecords() {
+    BorrowAPI.getRecords({ page_size: 100 }).then(res => {
       const list = res.data?.list || [];
-      if (this.data.activeTab === 'borrowing') {
-        this.setData({ borrowingList: list.filter(r => r.status === 'approved') });
-      } else if (this.data.activeTab === 'returned') {
-        this.setData({ returnedList: list.filter(r => r.status === 'returned') });
-      } else if (this.data.activeTab === 'overdue') {
-        this.setData({ overdueList: list.filter(r => r.status === 'overdue' || (r.status === 'approved' && new Date(r.due_date) < new Date())) });
-      }
+      const borrowing = [];
+      const returned = [];
+      const overdue = [];
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+
+      list.forEach(r => {
+        if (r.status === 'approved') {
+          const dueDate = new Date(r.due_date);
+          dueDate.setHours(0, 0, 0, 0);
+          const daysLeft = Math.ceil((dueDate - now) / (1000 * 60 * 60 * 24));
+          r.daysLeft = daysLeft;
+          if (daysLeft < 0) {
+            r.overdue_days = Math.abs(daysLeft);
+            overdue.push(r);
+          } else {
+            borrowing.push(r);
+          }
+        } else if (r.status === 'returned') {
+          returned.push(r);
+        }
+      });
+
+      this.setData({ borrowingList: borrowing, returnedList: returned, overdueList: overdue });
     }).catch(err => {});
   },
 
@@ -41,7 +58,7 @@ Page({
       const res = await BorrowAPI.renew(id);
       if (res.code === 200) {
         wx.showToast({ title: '续借成功', icon: 'success' });
-        this.loadRecords();
+        this.loadAllRecords();
       }
     } catch (err) {}
   },
@@ -57,19 +74,12 @@ Page({
             const result = await BorrowAPI.returnBook(id);
             if (result.code === 200) {
               wx.showToast({ title: '归还成功', icon: 'success' });
-              this.loadRecords();
+              this.loadAllRecords();
             }
           } catch (err) {}
         }
       }
     });
-  },
-
-  getDaysLeft(dueDate) {
-    const due = new Date(dueDate);
-    const now = new Date();
-    const diff = due - now;
-    return Math.ceil(diff / (1000 * 60 * 60 * 24));
   },
 
   goToBookDetail(e) {

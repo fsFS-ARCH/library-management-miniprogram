@@ -14,11 +14,11 @@ const AuthAPI = {
   },
 
   sendSMS(phone) {
-    return request.post('/auth/sms/send/', { phone });
+    return request.post('/auth/send_sms/', { phone });
   },
 
-  verifySMS(phone, code) {
-    return request.post('/auth/sms/verify/', { phone, code });
+  smsLogin(phone, code) {
+    return request.post('/auth/sms_login/', { phone, code });
   },
 
   logout() {
@@ -143,7 +143,7 @@ const AnnouncementAPI = {
 };
 
 const FeedbackAPI = {
-  create(data) {
+  submit(data) {
     return request.post('/feedback/submit/', data);
   },
 
@@ -172,7 +172,7 @@ const DriftAPI = {
   },
 
   donate(data) {
-    return request.post('/drift/drift/donate/', data);
+    return request.post('/drift/donation/donate/', data);
   },
 
   claim(id) {
@@ -180,21 +180,11 @@ const DriftAPI = {
   },
 
   getMyDonations() {
-    return request.get('/drift/drift/my_donations/');
+    return request.get('/drift/donation/my/');
   },
 
   getMyClaims() {
     return request.get('/drift/drift/my_claims/');
-  }
-};
-
-const DonationAPI = {
-  donate(data) {
-    return request.post('/drift/donation/donate/', data);
-  },
-
-  getMyList() {
-    return request.get('/drift/donation/my/');
   }
 };
 
@@ -208,6 +198,5 @@ module.exports = {
   AnnouncementAPI,
   FeedbackAPI,
   LossAPI,
-  DriftAPI,
-  DonationAPI
+  DriftAPI
 };

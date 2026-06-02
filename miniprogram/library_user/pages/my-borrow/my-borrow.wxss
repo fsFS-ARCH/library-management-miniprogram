@@ -4,7 +4,7 @@
 .tab.active::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 60rpx; height: 6rpx; background: #1989fa; border-radius: 3rpx; }
 .list { padding: 20rpx 30rpx; }
 .record-item { display: flex; background: #fff; border-radius: 16rpx; padding: 20rpx; margin-bottom: 20rpx; }
-.book-cover { width: 140rpx; height: 180rpx; border-radius: 8rpx; background: #eee; }
+.book-cover { width: 140rpx; height: 180rpx; border-radius: 8rpx; background: linear-gradient(135deg, #e8e8e8 0%, #f5f5f5 100%); box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.08); }
 .record-info { flex: 1; margin-left: 20rpx; display: flex; flex-direction: column; }
 .book-title { font-size: 28rpx; font-weight: bold; color: #333; margin-bottom: 8rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .book-author { font-size: 24rpx; color: #666; margin-bottom: 10rpx; }

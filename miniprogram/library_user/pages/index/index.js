@@ -64,8 +64,10 @@ Page({
 
   goToCategory(e) {
     const { id, name } = e.currentTarget.dataset;
-    wx.navigateTo({
-      url: `/pages/search/search?categoryId=${id}&categoryName=${name}`
+    const app = getApp();
+    app.globalData.categoryFilter = { categoryId: id, categoryName: name };
+    wx.switchTab({
+      url: '/pages/search/search'
     });
   },
 

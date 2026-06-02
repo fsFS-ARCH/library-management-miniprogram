@@ -1,5 +1,18 @@
 const API_BASE_URL = 'http://localhost:8000/api';
 
+let loadingCount = 0;
+let isRefreshing = false;
+let refreshSubscribers = [];
+
+function onTokenRefreshed(newToken) {
+  refreshSubscribers.forEach(cb => cb(newToken));
+  refreshSubscribers = [];
+}
+
+function addRefreshSubscriber(callback) {
+  refreshSubscribers.push(callback);
+}
+
 class Request {
   constructor() {
     this.baseURL = API_BASE_URL;
@@ -10,13 +23,76 @@ class Request {
     return wx.getStorageSync('token') || '';
   }
 
+  setToken(token) {
+    wx.setStorageSync('token', token);
+  }
+
+  refreshToken() {
+    if (isRefreshing) {
+      return new Promise(resolve => {
+        addRefreshSubscriber(newToken => {
+          resolve(newToken);
+        });
+      });
+    }
+
+    isRefreshing = true;
+    const oldToken = this.getToken();
+
+    return new Promise((resolve, reject) => {
+      wx.request({
+        url: this.baseURL + '/auth/refresh_token/',
+        method: 'POST',
+        data: { token: oldToken },
+        header: { 'Content-Type': 'application/json' },
+        success: (res) => {
+          if (res.data.code === 200 && res.data.data && res.data.data.token) {
+            const newToken = res.data.data.token;
+            this.setToken(newToken);
+            onTokenRefreshed(newToken);
+            resolve(newToken);
+          } else {
+            this.handleTokenExpired();
+            reject(res.data);
+          }
+        },
+        fail: () => {
+          this.handleTokenExpired();
+          reject(new Error('Token刷新请求失败'));
+        },
+        complete: () => {
+          isRefreshing = false;
+        }
+      });
+    });
+  }
+
+  handleTokenExpired() {
+    wx.removeStorageSync('token');
+    wx.removeStorageSync('userInfo');
+    wx.showToast({ title: '登录已过期，请重新登录', icon: 'none' });
+    setTimeout(() => {
+      wx.reLaunch({ url: '/pages/login/login' });
+    }, 1500);
+  }
+
+  _isTokenError(resData) {
+    if (resData.code === 401) return true;
+    if (resData.code === 403) {
+      const tokenErrors = ['Token已过期', 'Token无效', '用户不存在', '用户已被禁用'];
+      return tokenErrors.some(e => resData.errors === e);
+    }
+    return false;
+  }
+
   request(options) {
     const {
       url,
       method = 'GET',
       data,
       header = {},
-      showLoading = true
+      showLoading = true,
+      _isRetry = false
     } = options;
 
     const token = this.getToken();
@@ -27,10 +103,13 @@ class Request {
 
     return new Promise((resolve, reject) => {
       if (showLoading) {
-        wx.showLoading({
-          title: '加载中...',
-          mask: true
-        });
+        if (loadingCount === 0) {
+          wx.showLoading({
+            title: '加载中...',
+            mask: true
+          });
+        }
+        loadingCount++;
       }
 
       wx.request({
@@ -40,28 +119,29 @@ class Request {
         header,
         timeout: this.timeout,
         success: (res) => {
-          if (showLoading) {
-            wx.hideLoading();
-          }
-          if (res.data.code === 200 || res.statusCode === 200) {
-            resolve(res.data);
-          } else if (res.data.code === 401) {
-            wx.removeStorageSync('token');
-            wx.removeStorageSync('userInfo');
-            wx.reLaunch({ url: '/pages/login/login' });
-            reject(res.data);
+          const resData = res.data;
+          if (resData.code === 200) {
+            resolve(resData);
+          } else if (this._isTokenError(resData) && !_isRetry) {
+            this.refreshToken().then(() => {
+              const retryOptions = { ...options, _isRetry: true };
+              this.request(retryOptions).then(resolve).catch(reject);
+            }).catch(() => {
+              this.handleTokenExpired();
+              reject(resData);
+            });
+          } else if (this._isTokenError(resData)) {
+            this.handleTokenExpired();
+            reject(resData);
           } else {
             wx.showToast({
-              title: res.data.msg || '请求失败',
+              title: resData.msg || '请求失败',
               icon: 'none'
             });
-            reject(res.data);
+            reject(resData);
           }
         },
         fail: (err) => {
-          if (showLoading) {
-            wx.hideLoading();
-          }
           let errorMsg = '网络请求失败';
           if (err.errMsg && err.errMsg.includes('timeout')) {
             errorMsg = '请求超时，请检查服务器是否运行';
@@ -77,9 +157,10 @@ class Request {
         },
         complete: () => {
           if (showLoading) {
-            try {
+            loadingCount--;
+            if (loadingCount === 0) {
               wx.hideLoading();
-            } catch (e) {}
+            }
           }
         }
       });
@@ -89,7 +170,9 @@ class Request {
   get(url, params) {
     let queryString = '';
     if (params) {
-      queryString = '?' + Object.keys(params).map(key => `${key}=${params[key]}`).join('&');
+      queryString = '?' + Object.keys(params).map(key =>
+        `${key}=${encodeURIComponent(params[key])}`
+      ).join('&');
     }
     return this.request({
       url: url + queryString,

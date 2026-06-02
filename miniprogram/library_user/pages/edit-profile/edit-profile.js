@@ -1,4 +1,4 @@
-const { UserAPI, AuthAPI } = require('../../utils/api.js');
+const { UserAPI } = require('../../utils/api.js');
 const app = getApp();
 
 Page({
@@ -34,8 +34,5 @@ Page({
         setTimeout(() => wx.navigateBack(), 1500);
       }
     } catch (err) {}
-  },
-  async handleChangePassword() {
-    wx.navigateTo({ url: '/pages/change-password/change-password' });
   }
 });

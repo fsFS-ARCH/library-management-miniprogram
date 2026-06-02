@@ -5,16 +5,16 @@
 }
 
 .header {
-  padding: 120rpx 0 80rpx;
+  padding: 100rpx 0 60rpx;
   text-align: center;
 }
 
 .logo {
-  width: 160rpx;
-  height: 160rpx;
+  width: 140rpx;
+  height: 140rpx;
   border-radius: 30rpx;
   background: rgba(255,255,255,0.2);
-  margin-bottom: 30rpx;
+  margin-bottom: 24rpx;
 }
 
 .title {
@@ -22,7 +22,7 @@
   font-size: 40rpx;
   font-weight: bold;
   color: #fff;
-  margin-bottom: 15rpx;
+  margin-bottom: 12rpx;
 }
 
 .subtitle {
@@ -30,12 +30,41 @@
   color: rgba(255,255,255,0.8);
 }
 
-.form {
+.form-card {
   background: #fff;
   margin: 0 30rpx;
   border-radius: 30rpx;
-  padding: 50rpx 40rpx;
+  padding: 40rpx 40rpx 50rpx;
   box-shadow: 0 10rpx 40rpx rgba(0,0,0,0.1);
+}
+
+.tab-bar {
+  display: flex;
+  margin-bottom: 40rpx;
+  background: #f5f7fa;
+  border-radius: 12rpx;
+  padding: 6rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 28rpx;
+  color: #909399;
+  border-radius: 10rpx;
+  transition: all 0.3s;
+}
+
+.tab.active {
+  background: #fff;
+  color: #1989fa;
+  font-weight: bold;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.08);
+}
+
+.form-body {
+  min-height: 280rpx;
 }
 
 .form-item {
@@ -50,11 +79,40 @@
   width: 40rpx;
   height: 40rpx;
   margin-right: 20rpx;
+  flex-shrink: 0;
 }
 
 .form-input {
   flex: 1;
   font-size: 28rpx;
+}
+
+.sms-row {
+  display: flex;
+  align-items: center;
+}
+
+.sms-input {
+  flex: 1;
+}
+
+.sms-btn {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  color: #1989fa;
+  background: #ecf5ff;
+  border: none;
+  padding: 12rpx 20rpx;
+  border-radius: 8rpx;
+  height: auto;
+  line-height: 1.4;
+  margin-left: 16rpx;
+  white-space: nowrap;
+}
+
+.sms-btn.disabled {
+  color: #c0c4cc;
+  background: #f5f7fa;
 }
 
 .form-options {
@@ -83,13 +141,13 @@
   height: 90rpx;
   line-height: 90rpx;
   border-radius: 45rpx;
-  margin-bottom: 30rpx;
+  margin-top: 20rpx;
 }
 
 .divider {
   display: flex;
   align-items: center;
-  margin: 30rpx 0;
+  margin: 36rpx 0 30rpx;
 }
 
 .divider-line {
@@ -126,7 +184,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: 60rpx;
+  margin-top: 50rpx;
   padding-bottom: 60rpx;
 }
 
@@ -140,4 +198,22 @@
   color: #fff;
   margin-left: 10rpx;
   font-weight: bold;
+}
+.agreement-area {
+  padding: 20rpx 0;
+  display: flex;
+  justify-content: center;
+}
+.agreement-label {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #999;
+}
+.agreement-text {
+  font-size: 24rpx;
+  color: #999;
+}
+.agreement-link {
+  color: #1989fa;
 }

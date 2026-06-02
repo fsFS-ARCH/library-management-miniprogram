@@ -1,0 +1,46 @@
+<scroll-view scroll-y class="container">
+  <view class="header">
+    <text class="title">隐私政策</text>
+    <text class="update-date">最后更新日期：2026年6月2日</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">一、信息收集范围</text>
+    <text class="section-content">我们可能收集以下个人信息：手机号、学号/工号、真实姓名、微信OpenID、头像、角色身份（学生/教师/管理员）、借阅记录、预约记录、反馈记录。上述信息将用于为您提供二级学院图书管理系统的相关服务，我们不会收集与服务无关的个人信息。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">二、信息使用目的</text>
+    <text class="section-content">我们收集的信息将用于以下目的：身份验证与登录，确保系统安全访问；图书借阅与预约管理，提供便捷的图书服务；逾期提醒与通知推送，及时告知借阅状态；数据统计与分析，优化馆藏资源配置；用户服务优化，持续提升使用体验。我们仅会在实现上述目的所必需的范围内使用您的个人信息。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">三、信息存储与保护</text>
+    <text class="section-content">我们采用以下措施保护您的个人信息：采用加密存储，对敏感信息进行加密处理；访问权限控制，仅授权人员可访问用户数据；数据保留期限为账号存续期间及注销后30天，逾期将安全删除；安全传输，所有数据通信均采用加密协议。我们将尽最大努力保障您的信息安全，防止信息遭到未经授权的访问、披露或篡改。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">四、信息共享</text>
+    <text class="section-content">我们不会向任何第三方共享您的个人信息。仅在以下例外情况下可能共享：法律法规要求或政府主管部门依法要求；为保护用户及公众的生命财产安全；经您事先同意的其他情形。在上述例外情况下共享信息时，我们将要求接收方采取同等水平的保密措施。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">五、用户权利</text>
+    <text class="section-content">您对个人信息享有以下权利：查询权，您可随时查看已收集的个人信息；更正权，您可更正不准确的个人信息；删除权，您可申请删除您的个人信息；撤回授权权，您可撤回此前给予的授权同意；获取副本权，您可申请获取个人信息的副本。行使上述权利可通过系统设置或联系管理员实现。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">六、未成年人保护</text>
+    <text class="section-content">我们高度重视对未成年人个人信息的保护。若您为未满18周岁的未成年人，应在监护人陪同下阅读本隐私政策，并在取得监护人同意后方可使用本系统。我们将在监护人同意的范围内收集和使用未成年人的个人信息，并采取特别保护措施确保信息安全。如我们发现在未取得监护人同意的情况下收集了未成年人信息，将尽快删除相关信息。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">七、隐私政策更新</text>
+    <text class="section-content">我们可能适时修订本隐私政策。政策更新后，我们将通过系统公告的方式通知您。对于重大变更，我们将要求您重新阅读并同意更新后的隐私政策。若您在政策更新后继续使用本系统，即视为您同意受修订后的隐私政策约束。如您不同意更新后的内容，可选择停止使用本系统并申请删除个人信息。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">八、联系方式</text>
+    <text class="section-content">如您对本隐私政策有任何疑问、意见或建议，可通过以下方式联系我们：图书馆管理员联系邮箱：library@college.edu.cn；联系电话：0123-45678901。我们将在收到您的反馈后15个工作日内予以回复。</text>
+  </view>
+</scroll-view>

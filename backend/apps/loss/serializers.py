@@ -5,11 +5,12 @@ from apps.books.serializers import BookListSerializer
 
 class LossReportSerializer(serializers.ModelSerializer):
     book = BookListSerializer(read_only=True)
+    user_name = serializers.CharField(source='user.real_name', read_only=True)
     handle_by_name = serializers.CharField(source='handle_by.real_name', read_only=True)
 
     class Meta:
         model = LossReport
-        fields = ['id', 'user', 'book', 'borrow_record', 'type', 'description',
+        fields = ['id', 'user', 'user_name', 'book', 'borrow_record', 'type', 'description',
                   'compensation_fee', 'status', 'handle_by', 'handle_by_name',
                   'handle_time', 'create_time']
 

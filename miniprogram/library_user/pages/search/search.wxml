@@ -29,7 +29,8 @@
         <text class="title">分类浏览</text>
       </view>
       <view class="categories">
-        <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="goToCategory">
+        <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="goToCategory" data-id="{{item.id}}">
+          <image class="category-icon" src="{{item.icon || '/assets/icons/category.png'}}" mode="aspectFill" />
           <text class="category-name">{{item.name}}</text>
         </view>
       </view>

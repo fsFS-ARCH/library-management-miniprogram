@@ -1,15 +1,34 @@
 <view class="container">
   <view class="form">
-    <view class="form-item"><text class="label">类型</text><radio-group bindchange="onTypeChange"><label><radio value="loss" checked="{{type === 'loss'}}" />丢失</label><label><radio value="damage" checked="{{type === 'damage'}}" />损坏</label></radio-group></view>
-    <view class="form-item"><text class="label">图书ID</text><input class="input" type="number" placeholder="请输入图书ID" value="{{bookId}}" bindinput="onBookIdInput" /></view>
-    <view class="form-item"><text class="label">说明</text><textarea class="textarea" placeholder="请描述丢损情况" value="{{description}}" bindinput="onDescInput" /></view>
+    <view class="form-item">
+      <text class="label">类型</text>
+      <radio-group bindchange="onTypeChange">
+        <label><radio value="loss" checked="{{type === 'loss'}}" />丢失</label>
+        <label><radio value="damage" checked="{{type === 'damage'}}" />损坏</label>
+      </radio-group>
+    </view>
+    <view class="form-item">
+      <text class="label">选择借阅图书</text>
+      <picker mode="selector" range="{{borrowingList}}" range-key="book_title" bindchange="onBorrowPickerChange">
+        <view class="picker-value">{{selectedBookTitle || '请选择借阅记录'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">说明</text>
+      <textarea class="textarea" placeholder="请描述丢损情况" value="{{description}}" bindinput="onDescInput" />
+    </view>
   </view>
   <button class="submit-btn" bindtap="handleSubmit">提交报修</button>
-  <view class="my-list"><text class="title">我的报修</text>
+  <view class="my-list">
+    <text class="title">我的报修</text>
     <view class="item" wx:for="{{myList}}" wx:key="id">
-      <view class="item-header"><text class="type {{item.type}}">{{item.type === 'loss' ? '丢失' : '损坏'}}</text><text class="status {{item.status}}">{{item.status === 'pending' ? '待处理' : item.status === 'approved' ? '已确认' : item.status === 'paid' ? '已赔偿' : '已拒绝'}}</text></view>
+      <view class="item-header">
+        <text class="type {{item.type}}">{{item.type === 'loss' ? '丢失' : '损坏'}}</text>
+        <text class="status {{item.status}}">{{item.status === 'pending' ? '待处理' : item.status === 'approved' ? '已确认' : item.status === 'paid' ? '已赔偿' : '已拒绝'}}</text>
+      </view>
       <text class="desc">{{item.description}}</text>
       <text class="fee" wx:if="{{item.compensation_fee > 0}}">赔偿金额: ¥{{item.compensation_fee}}</text>
     </view>
+    <view class="empty" wx:if="{{myList.length === 0}}"><text>暂无报修记录</text></view>
   </view>
 </view>

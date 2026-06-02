@@ -7,8 +7,8 @@
 
   <view class="list">
     <view class="record-item" wx:for="{{borrowingList}}" wx:key="id">
-      <image class="book-cover" src="{{item.book_cover || '/assets/images/book-cover.png'}}" mode="aspectFill" />
-      <view class="record-info">
+      <image class="book-cover" src="{{item.book_cover || '/assets/images/book-cover.png'}}" mode="aspectFill" bindtap="goToBookDetail" data-id="{{item.book_id}}" />
+      <view class="record-info" bindtap="goToBookDetail" data-id="{{item.book_id}}">
         <text class="book-title">{{item.book_title}}</text>
         <text class="book-author">{{item.book_author}}</text>
         <view class="due-info">
@@ -29,8 +29,8 @@
     </view>
 
     <view class="record-item" wx:for="{{returnedList}}" wx:key="id">
-      <image class="book-cover" src="{{item.book_cover || '/assets/images/book-cover.png'}}" mode="aspectFill" />
-      <view class="record-info">
+      <image class="book-cover" src="{{item.book_cover || '/assets/images/book-cover.png'}}" mode="aspectFill" bindtap="goToBookDetail" data-id="{{item.book_id}}" />
+      <view class="record-info" bindtap="goToBookDetail" data-id="{{item.book_id}}">
         <text class="book-title">{{item.book_title}}</text>
         <text class="book-author">{{item.book_author}}</text>
         <view class="due-info">
@@ -44,8 +44,8 @@
     </view>
 
     <view class="record-item overdue" wx:for="{{overdueList}}" wx:key="id">
-      <image class="book-cover" src="{{item.book_cover || '/assets/images/book-cover.png'}}" mode="aspectFill" />
-      <view class="record-info">
+      <image class="book-cover" src="{{item.book_cover || '/assets/images/book-cover.png'}}" mode="aspectFill" bindtap="goToBookDetail" data-id="{{item.book_id}}" />
+      <view class="record-info" bindtap="goToBookDetail" data-id="{{item.book_id}}">
         <text class="book-title">{{item.book_title}}</text>
         <text class="book-author">{{item.book_author}}</text>
         <view class="due-info">

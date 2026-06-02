@@ -2,13 +2,39 @@
 from pathlib import Path
 import os
 
+
+def _load_env_file():
+    env_path = Path(__file__).resolve().parent.parent / '.env'
+    if env_path.exists():
+        with open(env_path, 'r', encoding='utf-8') as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith('#') or '=' not in line:
+                    continue
+                key, _, value = line.partition('=')
+                key = key.strip()
+                value = value.strip()
+                if key and key not in os.environ:
+                    os.environ[key] = value
+
+
+_load_env_file()
+
+
+def _get_env(name, default=None, required=False):
+    value = os.environ.get(name, default)
+    if required and not value:
+        raise ValueError(f"Environment variable '{name}' is required but not set")
+    return value
+
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-library-system-key-change-in-production'
+SECRET_KEY = _get_env('DJANGO_SECRET_KEY', required=True)
 
-DEBUG = True
+DEBUG = _get_env('DJANGO_DEBUG', 'False').lower() == 'true'
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = [h.strip() for h in _get_env('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',') if h.strip()]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -64,11 +90,11 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'library_system',
-        'USER': 'wfs',
-        'PASSWORD': '8379288',
-        'HOST': 'localhost',
-        'PORT': '3306',
+        'NAME': _get_env('DB_NAME', 'library_system'),
+        'USER': _get_env('DB_USER', 'wfs'),
+        'PASSWORD': _get_env('DB_PASSWORD', required=True),
+        'HOST': _get_env('DB_HOST', 'localhost'),
+        'PORT': _get_env('DB_PORT', '3306'),
         'OPTIONS': {
             'charset': 'utf8mb4',
         },
@@ -118,16 +144,20 @@ REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
     'PAGE_SIZE': 20,
     'EXCEPTION_HANDLER': 'utils.exceptions.custom_exception_handler',
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': '5/minute',
+    },
 }
 
-CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_ALL_ORIGINS = False
+CORS_ALLOWED_ORIGINS = [o.strip() for o in _get_env('CORS_ALLOWED_ORIGINS', 'http://localhost:5173').split(',') if o.strip()]
 CORS_ALLOW_CREDENTIALS = True
 
-WECHAT_APPID = 'wxbeaac50d61e1d32a'
-WECHAT_SECRET = '9aac666f3071b2bc1f0d57121ba84add'
+WECHAT_APPID = _get_env('WECHAT_APPID', required=True)
+WECHAT_SECRET = _get_env('WECHAT_SECRET', required=True)
 
-JWT_SECRET = 'jwt-secret-library-system'
-JWT_EXPIRE_DAYS = 7
+JWT_SECRET = _get_env('JWT_SECRET', required=True)
+JWT_EXPIRE_DAYS = int(_get_env('JWT_EXPIRE_DAYS', '7'))
 
 OVERDUE_FEE_PER_DAY = 0.1
 MAX_RENEW_COUNT = 2

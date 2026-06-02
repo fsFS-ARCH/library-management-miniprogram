@@ -1,42 +1,67 @@
 <view class="container">
   <view class="header">
-    <text class="title">用户注册</text>
-    <text class="subtitle">完善信息即可注册</text>
+    <text class="title">{{mode === 'complete' ? '完善个人资料' : '用户注册'}}</text>
+    <text class="subtitle">{{mode === 'complete' ? '补充信息后即可使用全部功能' : '完善信息即可注册'}}</text>
   </view>
 
   <view class="form">
-    <view class="form-item required">
-      <text class="label">用户名</text>
-      <input class="input" placeholder="请输入用户名" bindinput="onUsernameInput" value="{{username}}" />
-    </view>
-    <view class="form-item required">
-      <text class="label">密码</text>
-      <input class="input" type="password" placeholder="请输入密码(至少6位)" bindinput="onPasswordInput" value="{{password}}" />
-    </view>
-    <view class="form-item required">
-      <text class="label">确认密码</text>
-      <input class="input" type="password" placeholder="请再次输入密码" bindinput="onConfirmPasswordInput" value="{{confirmPassword}}" />
-    </view>
+    <block wx:if="{{mode === 'register'}}">
+      <view class="form-item required">
+        <text class="label">用户名</text>
+        <input class="input" placeholder="请输入用户名" bindinput="onUsernameInput" value="{{username}}" />
+      </view>
+      <view class="form-item required">
+        <text class="label">密码</text>
+        <input class="input" type="password" placeholder="请输入密码(至少6位)" bindinput="onPasswordInput" value="{{password}}" />
+      </view>
+      <view class="form-item required">
+        <text class="label">确认密码</text>
+        <input class="input" type="password" placeholder="请再次输入密码" bindinput="onConfirmPasswordInput" value="{{confirmPassword}}" />
+      </view>
+    </block>
+
     <view class="form-item required">
       <text class="label">真实姓名</text>
       <input class="input" placeholder="请输入真实姓名" bindinput="onRealNameInput" value="{{realName}}" />
     </view>
     <view class="form-item">
       <text class="label">学号/工号</text>
-      <input class="input" placeholder="请输入学号或工号(选填)" bindinput="onStudentIdInput" value="{{studentId}}" />
+      <input class="input" placeholder="请输入学号或工号" bindinput="onStudentIdInput" value="{{studentId}}" />
     </view>
     <view class="form-item">
       <text class="label">手机号</text>
-      <input class="input" type="number" placeholder="请输入手机号(选填)" bindinput="onPhoneInput" value="{{phone}}" />
-    </view>
-    <view class="form-item">
-      <text class="label">身份</text>
-      <radio-group bindchange="onRoleChange">
-        <label class="radio-label"><radio value="student" checked="{{role === 'student'}}" />学生</label>
-        <label class="radio-label"><radio value="teacher" checked="{{role === 'teacher'}}" />教师</label>
-      </radio-group>
+      <input class="input" type="number" placeholder="请输入手机号" bindinput="onPhoneInput" value="{{phone}}" />
     </view>
 
-    <button class="register-btn" bindtap="handleRegister">注册</button>
+    <block wx:if="{{mode === 'register'}}">
+      <view class="form-item">
+        <text class="label">身份</text>
+        <radio-group bindchange="onRoleChange">
+          <label class="radio-label"><radio value="student" checked="{{role === 'student'}}" />学生</label>
+          <label class="radio-label"><radio value="teacher" checked="{{role === 'teacher'}}" />教师</label>
+        </radio-group>
+      </view>
+      <view class="agreement-area">
+        <checkbox-group bindchange="onAgreementChange">
+          <label class="agreement-label">
+            <checkbox value="1" checked="{{agreementChecked}}" />
+            <text class="agreement-text">我已阅读并同意<text class="agreement-link" bindtap="goToPrivacy">《隐私政策》</text>和<text class="agreement-link" bindtap="goToAgreement">《用户协议》</text></text>
+          </label>
+        </checkbox-group>
+      </view>
+      <button class="submit-btn" bindtap="handleRegister">注册</button>
+    </block>
+
+    <block wx:if="{{mode === 'complete'}}">
+      <view class="agreement-area">
+        <checkbox-group bindchange="onAgreementChange">
+          <label class="agreement-label">
+            <checkbox value="1" checked="{{agreementChecked}}" />
+            <text class="agreement-text">我已阅读并同意<text class="agreement-link" bindtap="goToPrivacy">《隐私政策》</text>和<text class="agreement-link" bindtap="goToAgreement">《用户协议》</text></text>
+          </label>
+        </checkbox-group>
+      </view>
+      <button class="submit-btn" bindtap="handleComplete">保存</button>
+    </block>
   </view>
 </view>

@@ -1,16 +1,22 @@
 from rest_framework.views import exception_handler
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.exceptions import AuthenticationFailed, NotAuthenticated
 
 
 def custom_exception_handler(exc, context):
     response = exception_handler(exc, context)
 
     if response is not None:
+        status_code = response.status_code
+        if isinstance(exc, (AuthenticationFailed, NotAuthenticated)):
+            status_code = status.HTTP_401_UNAUTHORIZED
+            response.status_code = status_code
+
         custom_response_data = {
-            'code': response.status_code,
+            'code': status_code,
             'msg': 'error',
-            'errors': response.detail if hasattr(response, 'detail') else str(exc)
+            'errors': str(exc.detail) if hasattr(exc, 'detail') else str(exc)
         }
         response.data = custom_response_data
 

@@ -1,0 +1,46 @@
+<scroll-view scroll-y class="container">
+  <view class="header">
+    <text class="title">用户协议</text>
+    <text class="update-date">最后更新日期：2026年6月2日</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">一、服务内容与范围</text>
+    <text class="section-content">本系统为二级学院图书管理系统，提供以下服务：图书借阅、图书预约、图书漂流与捐赠、丢损报修、消息通知、数据统计、意见反馈。用户在使用上述服务时，须遵守本协议的各项条款。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">二、用户账号</text>
+    <text class="section-content">用户注册时需提供真实、准确的个人信息，包括但不限于姓名、学号/工号、联系方式等。用户应妥善保管账号及密码，确保账号安全。禁止将账号出借、转让或以任何方式提供给第三方使用。如发现账号异常或被盗用，应立即联系图书馆管理员进行处理。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">三、用户行为规范</text>
+    <text class="section-content">用户在使用本系统时，应遵守以下行为规范：禁止恶意占用图书资源；禁止提交虚假借阅信息；禁止利用系统从事任何违法活动；禁止攻击、破坏或试图攻击、破坏系统正常运行；遵守图书馆各项规章制度，文明使用图书资源。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">四、借阅规则</text>
+    <text class="section-content">借阅期限：学生借阅期限为15天，教师借阅期限为30天。续借规则：每本图书最多续借2次，学生每次续借延长7天，教师每次续借延长15天。逾期费用：逾期归还按0.1元/天/本收取逾期费。预约规则：预约图书到馆后保留3天，逾期未取则预约自动取消。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">五、丢损赔偿</text>
+    <text class="section-content">图书丢失：按图书原价赔偿。图书损坏：根据损坏程度进行赔偿，轻微损坏按修复费用赔偿，严重损坏按原价赔偿。赔偿金额由图书馆管理员核定，用户应按照核定金额及时缴纳赔偿费用。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">六、免责声明</text>
+    <text class="section-content">因不可抗力导致的服务中断或数据丢失，本系统不承担责任。因系统维护、升级等原因导致的服务暂停，本系统将提前公告，不承担因此造成的损失。因用户自身原因导致的账号泄露、数据丢失等问题，由用户自行承担。本系统中的第三方链接及相关内容，不代表本系统立场，本系统不对其负责。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">七、协议变更</text>
+    <text class="section-content">本系统有权根据需要修改本协议内容，修改后的协议将通过系统公告的方式通知用户。用户在协议变更后继续使用本系统，视为接受修改后的协议。对于重大变更，系统将要求用户重新确认后方可继续使用。</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">八、争议解决</text>
+    <text class="section-content">本协议的订立、执行和解释均适用中华人民共和国法律。因本协议产生的争议，双方应优先通过友好协商解决。协商不成的，任何一方均可向图书馆所在地人民法院提起诉讼。</text>
+  </view>
+</scroll-view>

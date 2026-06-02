@@ -49,10 +49,36 @@ def generate_token(user):
     return token
 
 
+JWT_REFRESH_WINDOW_HOURS = 24
+
+
+def refresh_token(old_token):
+    try:
+        payload = jwt.decode(old_token, settings.JWT_SECRET, algorithms=['HS256'], options={"verify_exp": False})
+    except jwt.InvalidTokenError:
+        return None
+
+    exp = payload.get('exp')
+    if exp:
+        expired_at = datetime.utcfromtimestamp(exp)
+        if datetime.utcnow() - expired_at > timedelta(hours=JWT_REFRESH_WINDOW_HOURS):
+            return None
+
+    try:
+        user = User.objects.get(id=payload['user_id'])
+    except User.DoesNotExist:
+        return None
+
+    if not user.is_active:
+        return None
+
+    return generate_token(user)
+
+
 def get_user_from_token(token):
     try:
         payload = jwt.decode(token, settings.JWT_SECRET, algorithms=['HS256'])
         user = User.objects.get(id=payload['user_id'])
         return user
-    except:
+    except Exception:
         return None

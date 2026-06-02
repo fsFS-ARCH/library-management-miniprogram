@@ -385,7 +385,7 @@ class AdminBorrowViewSet(viewsets.ViewSet):
         if request.user.role != 'admin':
             return Response({'code': 403, 'msg': '权限不足'}, status=status.HTTP_403_FORBIDDEN)
 
-        reservations = ReservationRecord.objects.filter(status='ready').order_by('-create_time')
+        reservations = ReservationRecord.objects.filter(status='pending').order_by('-create_time')
         page = int(request.query_params.get('page', 1))
         page_size = int(request.query_params.get('page_size', 20))
         start = (page - 1) * page_size
@@ -413,3 +413,30 @@ class AdminBorrowViewSet(viewsets.ViewSet):
         setting.save()
 
         return Response({'code': 200, 'msg': '设置成功', 'data': OverdueSettingSerializer(setting).data})
+
+    @action(detail=False, methods=['get'])
+    def reservations(self, request):
+        if request.user.role != 'admin':
+            return Response({'code': 403, 'msg': '权限不足'}, status=status.HTTP_403_FORBIDDEN)
+
+        queryset = ReservationRecord.objects.all().order_by('-create_time')
+        status_filter = request.query_params.get('status')
+        if status_filter:
+            queryset = queryset.filter(status=status_filter)
+
+        page = int(request.query_params.get('page', 1))
+        page_size = int(request.query_params.get('page_size', 20))
+        start = (page - 1) * page_size
+        end = start + page_size
+
+        serializer = ReservationRecordSerializer(queryset[start:end], many=True)
+        return Response({
+            'code': 200,
+            'msg': 'success',
+            'data': {
+                'list': serializer.data,
+                'total': queryset.count(),
+                'page': page,
+                'page_size': page_size
+            }
+        })

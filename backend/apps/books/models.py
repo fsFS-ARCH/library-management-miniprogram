@@ -5,7 +5,7 @@ class BookCategory(models.Model):
     name = models.CharField(max_length=50, verbose_name='分类名称')
     parent = models.ForeignKey('self', on_delete=models.CASCADE, null=True, blank=True, related_name='children', verbose_name='父分类')
     sort = models.IntegerField(default=0, verbose_name='排序')
-    icon = models.CharField(max_length=255, blank=True, null=True, verbose_name='图标')
+    icon = models.CharField(max_length=500, blank=True, null=True, verbose_name='图标')
     create_time = models.DateTimeField(auto_now_add=True, verbose_name='创建时间')
 
     class Meta:
@@ -27,7 +27,7 @@ class Book(models.Model):
     publisher = models.CharField(max_length=100, blank=True, null=True, verbose_name='出版社')
     publish_date = models.DateField(blank=True, null=True, verbose_name='出版日期')
     category = models.ForeignKey(BookCategory, on_delete=models.SET_NULL, null=True, related_name='books', verbose_name='分类')
-    cover_url = models.CharField(max_length=255, blank=True, null=True, verbose_name='封面图')
+    cover_url = models.CharField(max_length=500, blank=True, null=True, verbose_name='封面图')
     description = models.TextField(blank=True, null=True, verbose_name='简介')
     total_count = models.IntegerField(default=1, verbose_name='馆藏总数')
     available_count = models.IntegerField(default=1, verbose_name='可借数量')
@@ -65,7 +65,7 @@ class Book(models.Model):
 
 class BookImage(models.Model):
     book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name='images', verbose_name='图书')
-    image_url = models.CharField(max_length=255, verbose_name='图片URL')
+    image_url = models.CharField(max_length=500, verbose_name='图片URL')
     is_primary = models.BooleanField(default=False, verbose_name='是否主图')
     create_time = models.DateTimeField(auto_now_add=True, verbose_name='创建时间')
 
